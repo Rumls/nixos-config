@@ -1,0 +1,15 @@
+# λ that turns red after an error
+"$schema" = 'https://starship.rs/config-schema.json'
+format = "$character$directory$git_branch$git_status"
+add_newline = false
+[character]
+success_symbol = "[λ](bold purple)"
+error_symbol = "[λ](bold red)"
+[directory]
+style = "blue"
+[git_branch]
+format = "[on](bright-black) [$branch]($style) "
+style = "green"
+[git_status]
+format = '([$all_status$ahead_behind]($style) )'
+style = 'yellow'

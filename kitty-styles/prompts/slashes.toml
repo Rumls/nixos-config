@@ -1,0 +1,12 @@
+# Parts separated by slashes
+"$schema" = 'https://starship.rs/config-schema.json'
+format = "$directory$git_branch$git_status$character"
+[directory]
+format = "[$path](bold cyan) [/](bright-black) "
+[git_branch]
+format = "[$branch](purple) [/](bright-black) "
+[git_status]
+format = "([$all_status$ahead_behind](yellow) [/](bright-black) )"
+[character]
+success_symbol = "[❯](green)"
+error_symbol = "[❯](red)"

@@ -1,0 +1,14 @@
+# Folder, branch and an arrow
+"$schema" = 'https://starship.rs/config-schema.json'
+format = "$directory$git_branch$git_status$character"
+[directory]
+style = "bold blue"
+[git_branch]
+format = "[$branch]($style) "
+style = "bright-black"
+[git_status]
+format = '([$all_status$ahead_behind]($style) )'
+style = 'yellow'
+[character]
+success_symbol = "[❯](green)"
+error_symbol = "[❯](red)"

@@ -1,0 +1,19 @@
+# Two lines joined by a frame
+"$schema" = 'https://starship.rs/config-schema.json'
+format = """
+[╭─](bright-black) $directory$git_branch$git_status$nix_shell$python$nodejs$rust$cmd_duration
+[╰─](bright-black)$character"""
+[directory]
+style = "bold cyan"
+[git_branch]
+format = "[ $branch]($style) "
+style = "purple"
+[git_status]
+format = '([$all_status$ahead_behind]($style) )'
+style = 'yellow'
+[cmd_duration]
+format = "[took $duration]($style) "
+style = "bright-black"
+[character]
+success_symbol = "[❯](green)"
+error_symbol = "[❯](red)"

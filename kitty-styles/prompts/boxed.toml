@@ -1,0 +1,20 @@
+# [user@host] [folder] [branch] in boxes, two lines
+"$schema" = 'https://starship.rs/config-schema.json'
+format = """
+[┌─\\[](bright-black)$username[@](bright-black)$hostname[\\]](bright-black)$directory$git_branch$git_status
+[└─](bright-black)$character"""
+[username]
+show_always = true
+format = "[$user](green)"
+[hostname]
+ssh_only = false
+format = "[$hostname](cyan)"
+[directory]
+format = '[─\[](bright-black)[$path](bold blue)[\]](bright-black)'
+[git_branch]
+format = '[─\[](bright-black)[$branch](purple)[\]](bright-black)'
+[git_status]
+format = '([─\[](bright-black)[$all_status$ahead_behind](yellow)[\]](bright-black))'
+[character]
+success_symbol = "[❯](green)"
+error_symbol = "[❯](red)"

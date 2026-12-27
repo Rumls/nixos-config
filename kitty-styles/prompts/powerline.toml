@@ -1,0 +1,12 @@
+# Powerline in your terminal's colors
+"$schema" = 'https://starship.rs/config-schema.json'
+format = "$directory$git_branch$git_status[](fg:prev_bg) $line_break$character"
+[directory]
+format = "[ $path ](fg:black bg:blue)"
+[git_branch]
+format = "[](fg:prev_bg bg:green)[  $branch ](fg:black bg:green)"
+[git_status]
+format = "([](fg:prev_bg bg:yellow)[ $all_status$ahead_behind ](fg:black bg:yellow))"
+[character]
+success_symbol = "[❯](green)"
+error_symbol = "[❯](red)"

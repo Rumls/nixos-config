@@ -1,0 +1,19 @@
+# Time first, then folder and branch
+"$schema" = 'https://starship.rs/config-schema.json'
+format = "$time$directory$git_branch$git_status$character"
+[time]
+disabled = false
+format = "[$time]($style) "
+time_format = "%H:%M"
+style = "bright-black"
+[directory]
+style = "bold green"
+[git_branch]
+format = "[$branch]($style) "
+style = "cyan"
+[git_status]
+format = '([$all_status$ahead_behind]($style) )'
+style = 'yellow'
+[character]
+success_symbol = "[❯](green)"
+error_symbol = "[❯](red)"

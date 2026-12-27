@@ -1,0 +1,16 @@
+# Rounded pills
+"$schema" = 'https://starship.rs/config-schema.json'
+format = """
+$directory$git_branch$git_status$cmd_duration
+$character"""
+[directory]
+format = "[](blue)[$path](fg:black bg:blue)[](blue) "
+[git_branch]
+format = "[](purple)[ $branch](fg:black bg:purple)[](purple) "
+[git_status]
+format = "([](yellow)[$all_status$ahead_behind](fg:black bg:yellow)[](yellow) )"
+[cmd_duration]
+format = "[](bright-black)[$duration](fg:black bg:bright-black)[](bright-black) "
+[character]
+success_symbol = "[❯](green)"
+error_symbol = "[❯](red)"
