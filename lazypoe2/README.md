@@ -1,4 +1,4 @@
-# LazyPoe2 (Linux port) for rumls-nixos
+# LazyPoe2 (Linux port)
 
 Path of Exile 2 crafting and price-check overlay: https://github.com/andyanthoine/LazyPoe2
 (Windows only upstream). Built here from the release tag pinned in flake.nix (`lazypoe2-src`)
