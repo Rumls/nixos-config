@@ -10,6 +10,7 @@
       ./hardware-configuration.nix
       ./gaming.nix
       ./terminal.nix
+      ./login.nix # login screen
       ./dev.nix
       ./ai.nix # local AI: `ai` user, what Strata needs to run
       # home-manager (home.nix) is wired in from flake.nix
@@ -74,8 +75,9 @@
   services.xserver.enable = true;
 
   # Enable the KDE Plasma Desktop Environment.
-  services.displayManager.sddm.enable = true;
   services.desktopManager.plasma6.enable = true;
+
+  # The login screen is in login.nix
 
   # Configure keymap in X11
   services.xserver.xkb = {

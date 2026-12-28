@@ -41,6 +41,11 @@
 	# Its desktop, terminal and shell
 	home-manager.users.ai = import ./ai-home.nix;
 
+	# Start `ai` in Sway from the first login (login.nix remembers the last choice after that)
+	systemd.tmpfiles.rules = [
+		"f /var/cache/tuigreet/lastsession-path-ai 0644 greeter greeter - /etc/wayland-sessions/sway.desktop"
+	];
+
 	##############################################
 	############ MINIMAL SWAY SESSION ############
 
