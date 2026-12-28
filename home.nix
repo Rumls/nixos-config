@@ -185,7 +185,7 @@ in
       # so kitty-theme can recolor every window live. Escape codes from programs can't use it.
       allow_remote_control = "socket-only";
       listen_on = "unix:\${XDG_RUNTIME_DIR}/kitty";
-      background_opacity = "0.9";
+      background_opacity = "0.92";
       # Without this, kitty ignores background_opacity changes until it restarts.
       # With it: reload (Ctrl+Shift+F5) applies them, and Ctrl+Shift+A then M/L/D changes opacity live.
       dynamic_background_opacity = true;
