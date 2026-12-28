@@ -1,0 +1,40 @@
+{ config, pkgs, ... }:
+
+# Local AI
+#
+#   Engine : Strata (github.com/Niko1221/Strata). The `ai` user installs it into its own
+#            home (~/.local/share/strata), it is not a Nix package. It spreads a big
+#            mixture-of-experts model over GPU + RAM + SSD: all experts in RAM, the
+#            most-used ones also in VRAM, a lookup table on the SSD.
+#            Web page and API on http://127.0.0.1:8080, reachable from this PC only.
+#   Model  : Qwen3.8-Flash-Next, size IQ3_XXS (43 GB of experts in RAM, ~83 GB on disk).
+#
+# Nothing here starts at boot. Strata uses RAM/VRAM only between `strata launch` and
+# `strata launch --stop`.
+{
+	##############################################
+	####### LET STRATA'S PREBUILT BINARIES RUN ###
+
+	# Strata ships ordinary Linux binaries. nix-ld (enabled in dev.nix) covers the usual
+	# libraries; this adds the NVIDIA driver's libcuda / libnvidia-ml, which NixOS keeps
+	# out of the usual paths. The list is merged with nix-ld's defaults.
+	programs.nix-ld.libraries = [ config.hardware.nvidia.package ];
+
+	# Strata locks the model's experts in RAM (tens of GB) so the GPU can read them fast.
+	# The normal limit is 8 MB. Only raised for `ai`.
+	security.pam.loginLimits = [
+		{ domain = "ai"; type = "-"; item = "memlock"; value = "unlimited"; }
+	];
+
+	##############################################
+	################# 'ai' USER ##################
+
+	# Separate account with its own home. Not in `wheel` (no sudo), and /home/rumls is
+	# private (mode 700), so what runs here can't read or change your main user's files.
+	# The password is not stored here: set it once with `sudo passwd ai`.
+	users.users.ai = {
+		isNormalUser = true;
+		description = "Local AI";
+		shell = pkgs.zsh;
+	};
+}

@@ -11,6 +11,7 @@
       ./gaming.nix
       ./terminal.nix
       ./dev.nix
+      ./ai.nix # local AI: `ai` user, what Strata needs to run
       # home-manager (home.nix) is wired in from flake.nix
     ];
 
