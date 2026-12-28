@@ -37,4 +37,22 @@
 		description = "Local AI";
 		shell = pkgs.zsh;
 	};
+
+	# Its desktop, terminal and shell
+	home-manager.users.ai = import ./ai-home.nix;
+
+	##############################################
+	############ MINIMAL SWAY SESSION ############
+
+	# Adds "Sway" to the login screen's session list, next to Plasma. A bare desktop leaves
+	# more RAM and VRAM for the model. Its settings are in ai-home.nix.
+	programs.sway = {
+		enable = true;
+		# Sway refuses to start on the NVIDIA driver without this
+		extraOptions = [ "--unsupported-gpu" ];
+		wrapperFeatures.gtk = true;
+		# The default adds foot, wmenu, brightnessctl... for every user. The tools this
+		# session needs are in ai-home.nix instead.
+		extraPackages = [ ];
+	};
 }
