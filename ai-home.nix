@@ -10,6 +10,8 @@
 #   strata launch --open    pick the saved preset
 #   strata launch --stop    unload the model (frees the RAM / VRAM)
 #   strata update           update Strata; it never updates the main engine by itself
+#   ask "question"          answer in the terminal
+#   ask -e "find big files" turns a request into a shell command, asks before running it
 #   gpu                     VRAM / GPU load
 #
 # Keys:
@@ -113,6 +115,7 @@ in
     history = { size = 20000; save = 20000; ignoreDups = true; share = true; };
     shellAliases = {
       ll = "ls -la";
+      ask = "aichat";
       gpu = "nvtop";
       # Upstream's installer: checks the download's checksum and the release signature,
       # and writes only into this user's home
@@ -126,4 +129,28 @@ in
   };
 
   programs.starship.enable = true;
+
+  ##############################################
+  ############## ASK IN THE TERMINAL ###########
+
+  # aichat talks to Strata's OpenAI-compatible API. Strata needs no key on 127.0.0.1.
+  # If you ever turn a key on, don't write it here: this repo is public.
+  programs.aichat = {
+    enable = true;
+    settings = {
+      model = "strata:local";
+      clients = [{
+        type = "openai-compatible";
+        name = "strata";
+        api_base = "${strataUrl}/v1";
+        api_key = "none";
+        models = [{
+          name = "local";
+          max_input_tokens = 131072; # match the context chosen in `strata launch` (128k)
+          supports_vision = true;
+          supports_function_calling = true;
+        }];
+      }];
+    };
+  };
 }
