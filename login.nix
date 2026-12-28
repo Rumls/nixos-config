@@ -40,4 +40,13 @@ in
     enable = true;
     package = pkgs.kdePackages.kwallet-pam;
   };
+
+  # At logout PipeWire crashes (a bug of its own), KDE's crash reporter starts without a
+  # screen, crashes too, reports that crash, and so on: 60 crash dumps per logout. Only
+  # start the reporter while there is a screen to show it on.
+  systemd.user.services."drkonqi-coredump-launcher@" = {
+    overrideStrategy = "asDropin";
+    enableDefaultPath = false;
+    unitConfig.ConditionEnvironment = "WAYLAND_DISPLAY";
+  };
 }
