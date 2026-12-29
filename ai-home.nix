@@ -13,6 +13,8 @@
 #   ask "question"          answer in the terminal
 #   ask -e "find big files" turns a request into a shell command, asks before running it
 #   gpu                     VRAM / GPU load
+# Chat from your phone (telegram-bot.py):
+#   telegram-bot setup      connect it to a Telegram bot and to your account, once
 #
 # Keys:
 #   Super+Enter    new terminal            Super+Shift+q  close window
@@ -24,6 +26,8 @@ let
   mod = "Mod4";
   strataUrl = "http://127.0.0.1:8080";
   font = "JetBrainsMono Nerd Font";
+  telegramBot = pkgs.writers.writePython3Bin "telegram-bot" { flakeIgnore = [ "E501" ]; }
+    (builtins.readFile ./telegram-bot.py);
 in
 {
   home.username = "ai";
@@ -46,6 +50,7 @@ in
     ripgrep
     fd
     htop
+    telegramBot
   ];
 
   ##############################################
@@ -152,5 +157,30 @@ in
         }];
       }];
     };
+  };
+
+  ##############################################
+  ################ TELEGRAM BOT ################
+
+  # Runs while `ai` is logged in, once `telegram-bot setup` has been done. It answers only
+  # while Strata is running. Log: journalctl --user -u telegram-bot
+  systemd.user.services.telegram-bot = {
+    Unit = {
+      Description = "Telegram bot for the local AI";
+      ConditionPathExists = "%h/.config/telegram-bot/config.json";
+    };
+    Service = {
+      ExecStart = "${telegramBot}/bin/telegram-bot";
+      Environment = "PYTHONUNBUFFERED=1"; # log right away
+      Restart = "on-failure";
+      RestartSec = 10;
+      RestartPreventExitStatus = 78; # the token no longer works
+      # It needs the network and its own settings file, nothing else
+      NoNewPrivileges = true;
+      ProtectSystem = "strict";
+      ProtectHome = "read-only";
+      PrivateTmp = true;
+    };
+    Install.WantedBy = [ "default.target" ];
   };
 }
