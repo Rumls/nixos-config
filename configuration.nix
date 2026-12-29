@@ -127,7 +127,8 @@
 
     google-chrome
     vlc
-
+    qbittorrent
+    
     kdePackages.qtwebengine
   ];
 
