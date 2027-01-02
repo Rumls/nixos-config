@@ -10,7 +10,7 @@
 #   Model  : Qwen3.8-Flash-Next, size IQ3_XXS (43 GB of experts in RAM, ~83 GB on disk).
 #
 # Nothing here starts at boot. Strata uses RAM/VRAM only between `strata launch` and
-# `strata launch --stop`.
+# `strata launch --stop`. Logging out stops it too (login.nix).
 {
 	##############################################
 	####### LET STRATA'S PREBUILT BINARIES RUN ###
@@ -37,6 +37,10 @@
 		description = "Local AI";
 		shell = pkgs.zsh;
 	};
+
+	# When `ai` logs out, end everything it left running. Without this a leftover helper kept
+	# its session half open, and its programs went on in the background. Other users: no change.
+	services.logind.settings.Login.KillOnlyUsers = "ai";
 
 	# Its desktop, terminal and shell
 	home-manager.users.ai = import ./ai-home.nix;

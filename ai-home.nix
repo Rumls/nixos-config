@@ -8,7 +8,7 @@
 #   strata launch --open    guided setup: model, context, download, start, chat page
 # After that:
 #   strata launch --open    pick the saved preset
-#   strata launch --stop    unload the model (frees the RAM / VRAM)
+#   strata launch --stop    unload the model (frees the RAM / VRAM); logging out does it too
 #   strata update           update Strata; it never updates the main engine by itself
 #   ask "question"          answer in the terminal
 #   ask -e "find big files" turns a request into a shell command, asks before running it
